@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EnglishSupport</title>
+    <style>
+        :root {
+            --brand-gradient: linear-gradient(135deg, #FDE047 0%, #F97316 30%, #EC4899 70%, #8B5CF6 100%);
+            --bg-app: #1F2937;
+            --text-app: white;
+            --card-vocab: #FBBF24;
+            --card-general: white;
+            --text-dark: #1F2937;
+            --text-muted: #374151;
+        }
+        
+        /* Tema Claro (Light Mode) */
+        body.light-mode {
+            --bg-app: #F3F4F6;
+            --text-app: #1F2937;
+            --card-vocab: #FDE047;
+            --card-general: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #111827;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-app);
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            overflow-y: auto;
+            color: var(--text-app);
+            transition: background 0.3s ease;
+        }
+        header {
+            padding: 15px 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--brand-gradient);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            flex-grow: 1;
+        }
+        .theme-toggle {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .tabs {
+            display: flex;
+            background-color: rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 62px;
+            z-index: 10;
+        }
+        .tab {
+            flex: 1;
+            padding: 12px 2px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            color: var(--text-app);
+            opacity: 0.7;
+            border-bottom: 3px solid transparent;
+        }
+        .tab.active {
+            opacity: 1;
+            border-bottom: 3px solid var(--text-app);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .content {
+            padding: 20px;
+            display: none;
+            padding-bottom: 40px;
+        }
+        .content.active {
+            display: block;
+        }
+        .section-title {
+            border-bottom: 2px solid rgba(139, 92, 246, 0.5);
+            padding-bottom: 5px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .card {
+            background: var(--card-vocab);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            color: var(--text-dark);
+        }
+        .card-general {
+            background: var(--card-general);
+            flex-direction: column;
+            color: var(--text-dark);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .word-en { font-size: 17px; font-weight: bold; margin: 0; }
+        .word-es { font-size: 14px; color: var(--text-muted); margin: 4px 0 0 0; }
+        
+        .btn-action {
+            background: #8B5CF6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn-audio {
+            background: #8B5CF6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .quiz-btn {
+            background-color: white;
+            border: 2px solid #F97316;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.2s;
+        }
+        
+        /* Animaciones para el Quiz */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .correct-anim {
+            background-color: #22c55e !important;
+            color: white !important;
+            border-color: #16a34a !important;
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+        }
+        .wrong-anim {
+            animation: shake 0.4s;
+            background-color: #ef4444 !important;
+            color: white !important;
+            border-color: #dc2626 !important;
+        }
+
+        .translation-text {
+            display: none;
+            margin-top: 15px;
+            padding: 10px;
+            background: #f3f4f6;
+            border-left: 4px solid #F97316;
+            font-style: italic;
+            color: #374151;
+            border-radius: 4px;
+        }
+        .score-display {
+            font-weight: bold;
+            color: #F97316;
+            margin-bottom: 10px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body class="dark-mode"> 
+<div class="app-container">
+    <header>
+        <h1>🇬🇧 EnglishSupport</h1>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">🌓</button>
+    </header>
+    
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('vocabulario')">Vocabulario</div>
+        <div class="tab" onclick="showTab('quiz')">Quiz</div>
+        <div class="tab" onclick="showTab('lectura')">Lectura</div>
+    </div>
+
+    <div id="vocabulario" class="content active">
+        <h2 class="section-title">Presentaciones</h2>
+        <div class="card"><div><p class="word-en">My name is...</p><p class="word-es">Mi nombre es...</p></div><button class="btn-audio" onclick="playAudio('My name is')">🔊</button></div>
+        <div class="card"><div><p class="word-en">Nice to meet you</p><p class="word-es">Un gusto conocerte</p></div><button class="btn-audio" onclick="playAudio('Nice to meet you')">🔊</button></div>
+
+        <h2 class="section-title">En el Restaurante</h2>
+        <div class="card"><div><p class="word-en">The menu, please</p><p class="word-es">El menú, por favor</p></div><button class="btn-audio" onclick="playAudio('The menu, please')">🔊</button></div>
+        <div class="card"><div><p class="word-en">The bill, please</p><p class="word-es">La cuenta, por favor</p></div><button class="btn-audio" onclick="playAudio('The bill, please')">🔊</button></div>
+        
+        <h2 class="section-title">Viajes</h2>
+        <div class="card"><div><p class="word-en">Where is the airport?</p><p class="word-es">¿Dónde está el aeropuerto?</p></div><button class="btn-audio" onclick="playAudio('Where is the airport?')">🔊</button></div>
+    </div>
+
+    <div id="quiz" class="content">
+        <h2 class="section-title">Ponete a prueba</h2>
+        <div class="card-general" id="quiz-container">
+            <div class="score-display">Puntaje: <span id="score">0</span>/5</div>
+            <h3 id="question-text" style="margin-top:0;">Cargando...</h3>
+            <div id="options" style="display:flex; flex-direction:column; gap:10px; width:100%;">
+                </div>
+        </div>
+        <div class="card-general" id="quiz-results" style="display: none; text-align: center;">
+            <h3>¡Quiz Terminado! 🎉</h3>
+            <p style="font-size: 18px;">Tu nota final es: <strong id="final-score"></strong></p>
+            <button class="btn-action" onclick="restartQuiz()">Volver a jugar</button>
+        </div>
+    </div>
+
+    <div id="lectura" class="content">
+        <h2 class="section-title">Práctica de Lectura</h2>
+        <div class="card-general">
+            <h3 style="margin-top:0;">My Weekend</h3>
+            <p id="reading-text" style="line-height: 1.5;">Hello! I am Alex from Argentina. I love English. This weekend, I am going to the park with my friends. We will play football and eat pizza.</p>
+            
+            <div id="translation" class="translation-text">
+                ¡Hola! Soy Alex de Argentina. Me encanta el inglés. Este fin de semana, voy a ir al parque con mis amigos. Jugaremos al fútbol y comeremos pizza.
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="btn-action" style="background:#F97316;" onclick="toggleTranslation()">Traducción</button>
+                <button class="btn-action" onclick="playAudio(document.getElementById('reading-text').innerText)">🔊 Escuchar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1. LÓGICA DE PESTAÑAS (TABS)
+    function showTab(tabId) {
+        document.querySelectorAll('.content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // 2. LÓGICA DE AUDIO
+    function playAudio(text) {
+        window.speechSynthesis.cancel();
+        let msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'en-US'; 
+        window.speechSynthesis.speak(msg);
+    }
+
+    // 3. LÓGICA MODO CLARO / OSCURO
+    function toggleTheme() {
+        document.body.classList.toggle('light-mode');
+    }
+
+    // 4. LÓGICA DE LECTURA (TRADUCCIÓN)
+    function toggleTranslation() {
+        const transDiv = document.getElementById('translation');
+        if (transDiv.style.display === 'block') {
+            transDiv.style.display = 'none';
+        } else {
+            transDiv.style.display = 'block';
+        }
+    }
+
+    // 5. LÓGICA DEL QUIZ
+    const questions = [
+        { q: '¿Cómo se dice "Gracias"?', options: ['Please', 'Hello', 'Thank you'], correct: 2 },
+        { q: '¿Qué significa "The bill"?', options: ['La cuenta', 'El menú', 'El baño'], correct: 0 },
+        { q: 'Traduce "Nice to meet you"', options: ['Hola, adiós', 'Un gusto conocerte', 'Buenos días'], correct: 1 },
+        { q: '¿Cómo se dice "Aeropuerto"?', options: ['Station', 'Airport', 'Airplane'], correct: 1 },
+        { q: 'I ____ going to the park', options: ['am', 'is', 'are'], correct: 0 }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let isAnswering = false;
+
+    function loadQuestion() {
+        isAnswering = false;
+        const q = questions[currentQuestionIndex];
+        document.getElementById('question-text').innerText = q.q;
+        
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = ''; // Limpiar opciones anteriores
+        
+        q.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-btn';
+            btn.innerText = opt;
+            btn.onclick = (e) => handleAnswer(index, e.target);
+            optionsDiv.appendChild(btn);
+        });
+        
+        document.getElementById('score').innerText = score;
+    }
+
+    function handleAnswer(selectedIndex, btnElement) {
+        if (isAnswering) return; // Prevenir múltiples clics
+        isAnswering = true;
+
+        const correctIndex = questions[currentQuestionIndex].correct;
+        
+        if (selectedIndex === correctIndex) {
+            btnElement.classList.add('correct-anim');
+            score++;
+            document.getElementById('score').innerText = score;
+        } else {
+            btnElement.classList.add('wrong-anim');
+            // Pintar la correcta de verde para que aprenda
+            const buttons = document.getElementById('options').children;
+            buttons[correctIndex].classList.add('correct-anim');
+        }
+
+        // Pasar a la siguiente después de 1.5 segundos
+        setTimeout(() => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }, 1500);
+    }
+
+    function showResults() {
+        document.getElementById('quiz-container').style.display = 'none';
+        document.getElementById('quiz-results').style.display = 'block';
+        document.getElementById('final-score').innerText = score + " / " + questions.length;
+    }
+
+    function restartQuiz() {
+        currentQuestionIndex = 0;
+        score = 0;
+        document.getElementById('quiz-container').style.display = 'flex';
+        document.getElementById('quiz-results').style.display = 'none';
+        loadQuestion();
+    }
+
+    // Iniciar el quiz al cargar la página
+    window.onload = loadQuestion;
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
